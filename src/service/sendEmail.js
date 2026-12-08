@@ -11,38 +11,47 @@ const emailConfig = {
   },
 };
 
-async function sendEmailOTP(mail, otp) {
+async function sendEmailOTP(mail, otp , type = "verification") {
   const transporter = nodemailer.createTransport(emailConfig);
-
+  const isForgotPassword = type === "forgot-password";
   const mailOptions = {
     from: process.env.PORTAL_EMAIL,
     to: mail,
-    subject: "OTP Verification",
+    subject: isForgotPassword
+      ? "Forgot Password - OTP Code"
+      : "Email Verification - OTP Code",
+
     html: `
-    <!DOCTYPE html>
-    <html>
-      <body style="font-family: Arial, sans-serif; padding: 20px;">
+      <div style="font-family: Arial; padding: 20px;">
 
-        <h2>Hello!</h2>
+        <h2>
+          ${isForgotPassword ? "Reset Your Password" : "Verify Your Email"}
+        </h2>
 
-        <p>Thank you for registering with us.</p>
+        <p>
+          ${
+            isForgotPassword
+              ? "We received a request to reset your password. Use the OTP below to continue."
+              : "Thank you for registering. Please use the OTP below to verify your email address."
+          }
+        </p>
 
-        <p>Your OTP for email verification is:</p>
-
-        <div style="
+        <h1 style="
           font-size: 36px;
           font-weight: 900;
           letter-spacing: 10px;
-          margin: 25px 0;
+          color: #2563eb;
         ">
           ${otp}
-        </div>
+        </h1>
 
-        <p>This OTP is valid for 1 minutes.</p>
+        <p>This OTP is valid for 5 minutes.</p>
 
         <p>Please do not share this code with anyone.</p>
 
         <p>Best Regards,<br>Authentication Team</p>
+
+      </div>
 
       </body>
     </html>

@@ -1,8 +1,9 @@
-const successRes = (statusCode , status , message , res , data=[]) => {
+const successRes = (statusCode , status , message , res , data=[] , token=null) => {
     return res.status(statusCode).json({
         status : status ,
         message : message,
-        data : data
+        data : data,
+        token : token
     })
 }
 

@@ -1,6 +1,7 @@
 import { successRes } from "../helper/response.js";
 import { v4 as uuidv4 } from 'uuid';
 import User from "../models/model.js";
+import bcrypt from "bcryptjs";
 import { sendEmailOTP } from "../service/sendEmail.js";
 
 const resendOtp = async (req,res,next) => {
@@ -56,4 +57,52 @@ const verifyOtp = async (req,res,next) => {
     }
 }
 
-export {resendOtp , verifyOtp}
+const forgetPassword = async (req , res , next) => {
+    try {
+        const {email} = req.body
+        const forgetPass = uuidv4().slice(0,6)
+        if(!email){
+            throw new Error ("Email Is Required!")
+        }
+        let user ; 
+        if(email){
+            user = await User.findOne({email})
+        }
+        const sendPassword = await sendEmailOTP(email , forgetPass , "forgot-password")
+        user.forgetPassword = forgetPass
+        await user.save();
+        successRes(200 , "True" , "Password Send To The Email" , res)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+const updatePassword = async (req , res , next) => {
+    try {
+       const {email , password , newPassword , confirmpassword} = req.body
+       let user;
+       if(!email || !password || !newPassword || !confirmpassword ){
+        throw new Error ("All Fields Are Required")
+       }
+       if(email){
+        user = await User.findOne({email})
+       }
+
+       if(password != user.forgetPassword){
+        throw new Error("Incorrect Password!")
+       }
+       if(newPassword != confirmpassword){
+        throw new Error ("New and Confirm Password are not Equal")
+       }else{
+        const hashPassword = await bcrypt.hash(confirmpassword, 10);
+        user.password = hashPassword
+        user.forgetPassword = null
+        await user.save()
+       }
+       successRes(200 , "True" , "User Updated Successfully!" , res)
+    } catch (error) {
+        next(error.message)
+    }
+}
+
+export {resendOtp , verifyOtp , forgetPassword , updatePassword}
