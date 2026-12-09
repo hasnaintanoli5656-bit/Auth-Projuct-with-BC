@@ -17,7 +17,7 @@ const resendOtp = async (req,res,next) => {
         user.otp = null
         user.otpExpire = null
         const otp = uuidv4().slice(0,6)
-        const expireOtp = Date.now() + 60000
+        const expireOtp = Date.now() + 300000
         user.otp = otp
         user.otpExpire = expireOtp
         const returnSendEmailOtp = await sendEmailOTP(body.email , otp)

@@ -20,7 +20,7 @@ const signup = async (req, res, next) => {
     }
     const hashPassword = await bcrypt.hash(body.password, 10);
     const otp = uuidv4().slice(0, 6);
-    const expireOtp = Date.now() + 60000;
+    const expireOtp = Date.now() + 300000;
     const user = new User(body);
     user.password = hashPassword;
     user.otp = otp;
@@ -68,10 +68,30 @@ const login = async (req, res, next) => {
 
 const updateUser = async (req,res,next) => {
   try {
-    
+    const body = req.body
+    const updateUser = await User.findByIdAndUpdate(req.user.id , body)
+    successRes(200 , "True" , "User Updated Successfully!" , res , body , )
   } catch (error) {
     next(error.message)
   }
 }
 
-export { signup, login , updateUser};
+const deleteUser = async (req , res , next) => {
+  try {
+    const updateUser = await User.findByIdAndDelete(req.user.id)
+    successRes(200 , "True" , "User Deleted Successfully!" , res )
+  } catch (error) {
+    next(error.message)
+  }
+}
+
+const readUser = async (req , res , next) => {
+  try {
+    const readUser = await User.findById(req.user.id)
+    successRes(200 , "True" , "User Data" , res , readUser , null )
+  } catch (error) {
+    next(error.message)
+  }
+}
+
+export { signup, login , updateUser , deleteUser , readUser};
