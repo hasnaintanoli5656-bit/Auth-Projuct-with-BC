@@ -79,6 +79,9 @@ const updateUser = async (req,res,next) => {
 const deleteUser = async (req , res , next) => {
   try {
     const updateUser = await User.findByIdAndDelete(req.user.id)
+    if(!updateUser){
+      throw new Error ("User Not Found!")
+    }
     successRes(200 , "True" , "User Deleted Successfully!" , res )
   } catch (error) {
     next(error.message)
@@ -87,7 +90,10 @@ const deleteUser = async (req , res , next) => {
 
 const readUser = async (req , res , next) => {
   try {
-    const readUser = await User.findById(req.user.id)
+    const readUser = await User.findOne({email : req.user.email})
+    if(!readUser){
+      throw new Error ("User Not Found!")
+    }
     successRes(200 , "True" , "User Data" , res , readUser , null )
   } catch (error) {
     next(error.message)

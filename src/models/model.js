@@ -24,7 +24,8 @@ const userSchema = new mongoose.Schema({
     },
     forgetPassword : {
         type : String
-    }
+    },
+    role : String
 })
 
 const User = mongoose.model("users" , userSchema)

@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import User from "../models/model.js";
 
 const errorMiddleware = (err, req, res, next) => {
   console.log(err);
@@ -29,4 +30,20 @@ const validateUser = (req, res, next) => {
   }
 };
 
-export { errorMiddleware, validateUser };
+const adminAccess = async (req , res , next) => {
+  try {
+    const userDetail = await User.findOne({email : req.user.email})
+    // console.log("User Detail ===>" , userDetail)
+    if(userDetail){
+      if(userDetail.role != "admin"){
+        throw new Error ("You have not Permission to Create Product")
+      }else{
+        next()
+      }
+    }
+  } catch (error) {
+    next(error.message)
+  }
+}
+
+export { errorMiddleware, validateUser , adminAccess};
