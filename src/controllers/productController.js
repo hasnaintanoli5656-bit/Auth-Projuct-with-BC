@@ -30,7 +30,8 @@ const getAllProduct = async (req , res , next) => {
 
 const getSingleProduct = async (req , res , next) => {
     try {
-        const singleProduct = await Product.findOne(req.user.id)
+        const body = req.params.id        
+        const singleProduct = await Product.findById(body)
         if(!singleProduct){
             throw new Error ("Product Not Found!")
         }
@@ -43,7 +44,7 @@ const getSingleProduct = async (req , res , next) => {
 const updateProduct = async (req , res , next) => {
     try {
         const body = req.body
-        const updatedProduct = await Product.findByIdAndUpdate(req.user.id , body)
+        const updatedProduct = await Product.findByIdAndUpdate(req.params.id , body)
         if(!updatedProduct){
             throw new Error ("Product Not Found!")
         }
@@ -55,11 +56,11 @@ const updateProduct = async (req , res , next) => {
 
 const deleteProduct = async (req , res , next) => {
     try {
-        const deletedProduct = await Product.findByIdAndDelete(req.user.id )
+        const deletedProduct = await Product.findByIdAndDelete(req.params.id )
         if(!deletedProduct){
             throw new Error ("Product Not Found!")
         }
-        successRes(200 , "True" , "Product Has Been Deleted Successfully!" , res , deletedProduct , null )
+        successRes(200 , "True" , "Product Has Been Deleted Successfully!" , res , [] , null )
     } catch (error) {
         next(error.message)
     }

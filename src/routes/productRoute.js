@@ -6,8 +6,8 @@ const productRoute = express.Router();
 
 productRoute.post("/create" , validateUser , adminAccess , createProduct)
 productRoute.get("/" , validateUser , adminAccess , getAllProduct )
-productRoute.get("/get" , validateUser , adminAccess , getSingleProduct )
-productRoute.put("/update" , validateUser , adminAccess , updateProduct )
+productRoute.get("/get/:id" , validateUser , adminAccess , getSingleProduct )
+productRoute.put("/update/:id" , validateUser , adminAccess , updateProduct )
 productRoute.delete("delete" , validateUser , adminAccess , deleteProduct )
 
 export {productRoute}

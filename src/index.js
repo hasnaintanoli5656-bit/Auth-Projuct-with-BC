@@ -21,10 +21,10 @@ app.use("/api/auth" , authRoute)
 // Products
 app.use("/api/product" , productRoute)
 
-// app.listen(process.env.PORT , () => {
-//     console.log(`Server Is Listening From The Port ${process.env.PORT}`)
-//     connectDB()
-// })
+app.listen(process.env.PORT , () => {
+    console.log(`Server Is Listening From The Port ${process.env.PORT}`)
+    connectDB()
+})
 
 // Error Middleware
 app.use(errorMiddleware)
