@@ -14,6 +14,10 @@ const app = express();
 app.use(express.json());
 app.use(cors())
 
+app.get("/" , (req , res ) => {
+    res.send("Hello world")
+})
+
 // User Route
 app.use("/api/user" , userRoute)
 // Auth Route
@@ -21,10 +25,10 @@ app.use("/api/auth" , authRoute)
 // Products
 app.use("/api/product" , productRoute)
 
-// app.listen(process.env.PORT , () => {
-//     console.log(`Server Is Listening From The Port ${process.env.PORT}`)
-//     connectDB()
-// })
+app.listen(process.env.PORT , () => {
+    console.log(`Server Is Listening From The Port ${process.env.PORT}`)
+    connectDB()
+})
 
 // Error Middleware
 app.use(errorMiddleware)
