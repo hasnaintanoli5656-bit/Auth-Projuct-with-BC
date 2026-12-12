@@ -32,4 +32,4 @@ app.use("/api/product" , productRoute)
 
 // Error Middleware
 app.use(errorMiddleware)
-export default app
+export default app 
