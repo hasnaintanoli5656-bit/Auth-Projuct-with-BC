@@ -8,6 +8,6 @@ productRoute.post("/create" , validateUser , adminAccess , createProduct)
 productRoute.get("/" , validateUser , adminAccess , getAllProduct )
 productRoute.get("/get/:id" , validateUser , adminAccess , getSingleProduct )
 productRoute.put("/update/:id" , validateUser , adminAccess , updateProduct )
-productRoute.delete("delete" , validateUser , adminAccess , deleteProduct )
+productRoute.delete("/delete/:id" , validateUser , adminAccess , deleteProduct )
 
 export {productRoute}
