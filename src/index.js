@@ -1,6 +1,5 @@
 import express from "express";
 import dotenv from "dotenv";
-import connectDB from "./db/connectDB.js";
 import dns from "node:dns";
 import cors from "cors";
 import { errorMiddleware } from "./middleware/middleware.js";
